@@ -36,12 +36,11 @@ export default function StartNewSale() {
   
 
   // ========== Handlers ==========
-  const startSale = () => {
-    window.open(
-      "https://codepen.io/Bhakti-Shinde-the-builder/full/VYeVJor",
-      "_blank"
-    );
-  };
+const startSale = () => {
+ navigate("/pos/home");
+};
+
+
 
   const handleLogout = () => {
   logout();

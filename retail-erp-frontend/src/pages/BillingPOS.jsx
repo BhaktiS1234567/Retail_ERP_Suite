@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext"; 
 import AuthModal from "../components/AuthModal"; 
 import icon3 from "../assets/icon3.png"; // ✅ import your icon
+import { useNavigate } from "react-router-dom";
+
 
 export default function BillingPOS() {
   const [showDropdown, setShowDropdown] = useState(false);
@@ -177,7 +179,8 @@ export default function BillingPOS() {
               title="📊 View Today’s Sales"
               description="Check your daily transactions, totals, and performance summaries. Keep track of peak hours and monitor sales insights instantly."
               img="https://cdn-icons-png.flaticon.com/512/1998/1998769.png"
-              link="https://codepen.io/Bhakti-Shinde-the-builder/full/raxoBqq"
+              link="/pos//today-sale"
+              
             />
 
             {/* 3️⃣ Search Past Bills */}
@@ -185,7 +188,7 @@ export default function BillingPOS() {
               title="🧾 Search Past Bills"
               description="Retrieve and reprint past invoices quickly by customer or date. Manage transaction history and customer records efficiently."
               img="https://cdn-icons-png.flaticon.com/512/3652/3652262.png"
-              link="https://codepen.io/Bhakti-Shinde-the-builder/full/VYeqwmK"
+              link="/pos//past-bills"
               flip={true}
             />
 
@@ -194,7 +197,7 @@ export default function BillingPOS() {
               title="📦 Quick Inventory Status"
               description="Stay updated with real-time stock levels and product availability. Automatic alerts help prevent stockouts and overstocking."
               img="https://cdn-icons-png.flaticon.com/512/4149/4149670.png"
-              link="https://codepen.io/Bhakti-Shinde-the-builder/full/dPGwyRp"
+              link="/pos//inventory-status"
             />
           </div>
         </div>
@@ -327,6 +330,18 @@ export default function BillingPOS() {
 /* ✅ REUSABLE COMPONENTS BELOW */
 
 function FeatureBlock({ title, description, img, link, flip }) {
+  const { isLoggedIn, setShowAuthModal, setAuthType } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLearnMore = () => {
+    if (!isLoggedIn) {
+      setAuthType("login");
+      setShowAuthModal(true);
+      return;
+    }
+    navigate(link);
+  };
+
   return (
     <div
       className={`flex flex-col md:flex-row items-center md:justify-between ${
@@ -337,15 +352,21 @@ function FeatureBlock({ title, description, img, link, flip }) {
       <div className="md:w-1/2 text-center md:text-left">
         <h3 className="text-2xl font-bold mb-3 text-orange-700">{title}</h3>
         <p className="text-gray-600 mb-4">{description}</p>
-        <a href={link} className="text-amber-600 font-medium hover:underline">
+
+        {/* 🔥 Replaced <a href> with button */}
+        <button
+          onClick={handleLearnMore}
+          className="text-amber-600 font-medium hover:underline"
+        >
           Learn More →
-        </a>
+        </button>
       </div>
+
       <div className="md:w-1/2 mb-8 md:mb-0 flex justify-center">
         <img src={img} alt={title} className="w-64 h-64 object-contain drop-shadow-xl" />
       </div>
-    </div>
-  );
+    </div>
+  );
 }
 
 function WhyCard({ icon, title, text }) {

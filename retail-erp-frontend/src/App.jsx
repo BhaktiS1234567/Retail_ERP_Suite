@@ -21,9 +21,25 @@ import ForgotPassword from "./pages/auth/ForgotPassword";
 import OtpVerification from "./pages/auth/OtpVerification";
 import AuthModal from "./components/AuthModal"; // update path if needed
 
-import StartNewSale from "./pages/POS-Dashboards/StartNewSale";
+
 import { ArrowLeft } from "lucide-react";
 import { useAuth } from "./context/AuthContext"; // ✅ for ProtectedRoute
+
+//pos-dashboards
+import POSLayout from "./pages/POS-Dashboards/POSLayout";
+import DashboardHome from "./pages/POS-Dashboards/DashboardHome";
+import Billing from "./pages/POS-Dashboards/Billing";
+import Payment from "./pages/POS-Dashboards/Payment";
+import Invoice from "./pages/POS-Dashboards/Invoice";
+import Inventory from "./pages/POS-Dashboards/Inventory";
+import Reports from "./pages/POS-Dashboards/Reports";
+
+import StartNewSale from "./pages/POS-Dashboards/StartNewSale";
+import ViewTodaySale from "./pages/POS-Dashboards/ViewTodaySale";
+import PastBills from "./pages/POS-Dashboards/PastBills";
+import InventoryStatus from "./pages/POS-Dashboards/InventoryStatus";
+
+
 
 
 
@@ -121,6 +137,54 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
+
+        <Route
+          path="/pos//today-sale"
+          element={
+            <ProtectedRoute>
+              <ViewTodaySale />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/pos//past-bills"
+          element={
+            <ProtectedRoute>
+              <PastBills />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/pos//inventory-status"
+          element={
+            <ProtectedRoute>
+              <InventoryStatus />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* POS Layout + Nested Pages */}
+<Route
+  path="/pos"
+  element={
+    <ProtectedRoute>
+      <POSLayout />
+    </ProtectedRoute>
+  }
+>
+  {/* Default Page */}
+  <Route path="home" element={<DashboardHome />} />
+
+  {/* Other POS pages */}
+  <Route path="billing" element={<Billing />} />
+  <Route path="payment" element={<Payment />} />
+  <Route path="invoice" element={<Invoice />} />
+  <Route path="inventory" element={<Inventory />} />
+  <Route path="reports" element={<Reports />} />
+</Route>
+
       </Routes>
     </>
   );
