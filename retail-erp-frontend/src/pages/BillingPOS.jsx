@@ -163,13 +163,14 @@ export default function BillingPOS() {
 
           <div className="space-y-20">
             {/* 1️⃣ Start New Sale */}
-            <FeatureBlock
-              title="💳 Start New Sale"
-              description="Begin a new customer transaction and manage real-time billing easily. Optimized for fast checkouts and seamless customer experience."
-              img="https://cdn-icons-png.flaticon.com/512/4315/4315609.png"
-              link="https://codepen.io/Bhakti-Shinde-the-builder/full/azdQrZa"
-              flip={true}
-            />
+<FeatureBlock
+  title="💳 Start New Sale"
+  description="Begin a new customer transaction and manage real-time billing easily. Optimized for fast checkouts and seamless customer experience."
+  img="https://cdn-icons-png.flaticon.com/512/4315/4315609.png"
+  link="/pos/start-sale"   // ✅ this matches the router path
+  flip={true}
+/>
+
 
             {/* 2️⃣ View Today’s Sales */}
             <FeatureBlock
